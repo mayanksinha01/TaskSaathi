@@ -1,0 +1,82 @@
+[project]
+name = "prodigy-ai-backend"
+version = "1.0.0"
+description = "Prodigy AI — autonomous AI productivity companion (backend)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+# Canonical runtime dependencies. requirements.txt mirrors these (pinned)
+# for fast Docker layer caching.
+dependencies = [
+    "fastapi>=0.115,<0.116",
+    "uvicorn[standard]>=0.34,<0.35",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
+    "asyncpg>=0.30,<0.31",
+    "psycopg[binary]>=3.2,<3.3",
+    "alembic>=1.14,<1.15",
+    "pgvector>=0.3,<0.4",
+    "redis>=5.2,<6",
+    "celery>=5.4,<6",
+    "firebase-admin>=6.6,<7",
+    "python-jose[cryptography]>=3.3,<4",
+    "passlib[bcrypt]>=1.7,<2",
+    "python-dotenv>=1.0,<2",
+    "python-multipart>=0.0.20,<0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8,<0.9",
+    "black>=24.10,<25",
+    "isort>=5.13,<6",
+    "mypy>=1.14,<2",
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.25,<0.26",
+    "httpx>=0.28,<0.29",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app"]
+
+[tool.ruff.lint]
+# pycodestyle (E), pyflakes (F), isort (I), bugbear (B), pyupgrade (UP)
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]  # line length handled by the formatter
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["app"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"

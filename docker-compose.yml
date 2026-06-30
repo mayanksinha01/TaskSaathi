@@ -1,0 +1,105 @@
+# =============================================================================
+# Prodigy AI — full development stack.
+#   docker compose up --build
+#
+# Services: postgres (pgvector), redis, backend (FastAPI), worker (Celery),
+# frontend (Next.js). Copy .env.example to .env before running.
+# =============================================================================
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: prodigy_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-prodigy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prodigy_password}
+      POSTGRES_DB: ${POSTGRES_DB:-prodigy_ai}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-prodigy} -d ${POSTGRES_DB:-prodigy_ai}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: prodigy_redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: prodigy_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Override host-based URLs so the app reaches the compose services.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-prodigy}:${POSTGRES_PASSWORD:-prodigy_password}@postgres:5432/${POSTGRES_DB:-prodigy_ai}
+      DATABASE_URL_SYNC: postgresql+psycopg://${POSTGRES_USER:-prodigy}:${POSTGRES_PASSWORD:-prodigy_password}@postgres:5432/${POSTGRES_DB:-prodigy_ai}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    # Apply migrations, then start the API server.
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - '8000:8000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: prodigy_worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-prodigy}:${POSTGRES_PASSWORD:-prodigy_password}@postgres:5432/${POSTGRES_DB:-prodigy_ai}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    command: celery -A app.core.celery_app.celery_app worker --loglevel=info
+    depends_on:
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: prodigy_frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_APP_NAME: Prodigy AI
+    ports:
+      - '3000:3000'
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  redis_data:

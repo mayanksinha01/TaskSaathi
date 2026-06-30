@@ -1,0 +1,64 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+import { navItems } from '@/components/navigation/nav-items';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
+
+interface SidebarNavProps {
+  collapsed?: boolean;
+  onNavigate?: () => void;
+}
+
+/** Shared navigation list used by both the desktop sidebar and mobile drawer. */
+export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
+  const pathname = usePathname();
+
+  return (
+    <TooltipProvider delayDuration={0}>
+      <nav className="flex flex-col gap-1">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = pathname === item.href;
+
+          const link = (
+            <Link
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={active ? 'page' : undefined}
+              className={cn(
+                'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                active
+                  ? 'bg-primary/10 text-primary shadow-sm'
+                  : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground',
+                collapsed && 'justify-center px-0',
+              )}
+            >
+              {active && (
+                <span className="absolute left-0 top-1/2 h-5 -translate-y-1/2 rounded-r-full bg-primary" style={{ width: 3 }} />
+              )}
+              <Icon className={cn('h-5 w-5 shrink-0', active && 'text-primary')} />
+              {!collapsed && <span className="truncate">{item.label}</span>}
+              {!collapsed && !item.ready && (
+                <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                  Soon
+                </span>
+              )}
+            </Link>
+          );
+
+          if (!collapsed) return <div key={item.href}>{link}</div>;
+
+          return (
+            <Tooltip key={item.href}>
+              <TooltipTrigger asChild>{link}</TooltipTrigger>
+              <TooltipContent side="right">{item.label}</TooltipContent>
+            </Tooltip>
+          );
+        })}
+      </nav>
+    </TooltipProvider>
+  );
+}

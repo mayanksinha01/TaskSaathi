@@ -1,0 +1,10 @@
+# Development / CI dependencies for the Prodigy AI backend.
+-r requirements.txt
+
+ruff==0.8.4
+black==24.10.0
+isort==5.13.2
+mypy==1.14.0
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1
