@@ -53,7 +53,7 @@ export function TaskCalendarView({ tasks, isLoading }: { tasks: Task[]; isLoadin
   if (isLoading) return <Skeleton className="h-[520px] w-full rounded-2xl" />;
 
   return (
-    <div className="rounded-2xl border border-border/60 bg-card/50 p-4 backdrop-blur">
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-sm font-semibold">{monthLabel}</h3>
         <div className="flex items-center gap-1">
@@ -99,7 +99,7 @@ export function TaskCalendarView({ tasks, isLoading }: { tasks: Task[]; isLoadin
               key={key}
               className={cn(
                 'min-h-24 rounded-lg border border-border/40 p-1.5 transition-colors',
-                isToday ? 'bg-primary/5 ring-1 ring-primary/40' : 'bg-background/30',
+                isToday ? 'bg-primary/5 border-primary/20' : 'bg-background/50',
               )}
             >
               <div

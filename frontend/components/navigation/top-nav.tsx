@@ -19,7 +19,7 @@ export function TopNav() {
   const toggleChat = useUiStore((s) => s.toggleChat);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
         {/* Mobile menu */}
         <button
@@ -40,7 +40,7 @@ export function TopNav() {
         <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
           <Button
             onClick={() => setQuickCaptureOpen(!quickCaptureOpen)}
-            className="hidden gap-2 rounded-xl bg-gradient-to-r from-primary to-accent text-white shadow-sm shadow-primary/20 hover:opacity-90 sm:flex"
+            className="hidden gap-2 sm:flex"
           >
             <Plus className="h-4 w-4" />
             Quick Capture

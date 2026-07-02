@@ -16,11 +16,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative flex min-h-screen bg-background">
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(40%_35%_at_15%_0%,hsl(var(--primary)/0.10),transparent_60%),radial-gradient(32%_28%_at_100%_10%,hsl(var(--accent)/0.08),transparent_55%)]"
-      />
-
       <Sidebar />
       <MobileNav />
 
@@ -37,7 +32,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         initial={false}
         animate={{ width: chatOpen ? 380 : 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 34 }}
-        className="sticky top-0 hidden h-screen shrink-0 overflow-hidden border-l border-border/80 bg-card/70 backdrop-blur-xl xl:block"
+        className="sticky top-0 hidden h-screen shrink-0 overflow-hidden border-l border-border bg-card xl:block"
       >
         <div className="h-full w-[380px]">
           <AiChatPanel />

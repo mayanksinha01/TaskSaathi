@@ -45,8 +45,8 @@ export function WeeklyPlanner({ tasks, selectedDate }: { tasks: Task[]; selected
               drop(day.key, e.dataTransfer.getData('text/plain'));
             }}
             className={cn(
-              'flex min-h-[260px] flex-col gap-2 rounded-xl border bg-card/40 p-2 backdrop-blur transition-colors',
-              overDay === day.key ? 'border-primary/50 bg-primary/5' : 'border-border/50',
+              'flex min-h-[260px] flex-col gap-2 rounded-xl border bg-card p-2 shadow-sm transition-colors duration-150',
+              overDay === day.key ? 'border-primary/40 bg-secondary' : 'border-border',
             )}
           >
             <div className="flex items-center justify-between px-1">

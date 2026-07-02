@@ -33,13 +33,13 @@ export function AssistantView() {
   return (
     <div className="flex h-[calc(100vh-7rem)] min-h-[520px] gap-4">
       {/* Desktop history sidebar */}
-      <aside className="hidden w-64 shrink-0 overflow-hidden rounded-2xl border border-border/60 bg-card/40 backdrop-blur lg:block">
+      <aside className="hidden w-64 shrink-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:block">
         <ConversationSidebar />
       </aside>
 
       {/* Chat column */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border/60 bg-card/30 backdrop-blur">
-        <header className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
           <div className="flex items-center gap-2">
             {/* Mobile history drawer */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -60,7 +60,7 @@ export function AssistantView() {
               </SheetContent>
             </Sheet>
 
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
               <Sparkles className="h-4 w-4" />
             </span>
             <div>

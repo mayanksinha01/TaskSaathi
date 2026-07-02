@@ -13,9 +13,9 @@ export function MobileNav() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetContent side="left" className="w-72 border-r border-border/80 bg-card/95 backdrop-blur-xl">
+      <SheetContent side="left" className="w-72 border-r border-border bg-card">
         <div className="mb-6 flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-white shadow-sm">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
             <Sparkles className="h-5 w-5" />
           </span>
           <SheetTitle>TaskSaathi</SheetTitle>

@@ -77,7 +77,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -98,7 +98,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -117,7 +117,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center justify-center gap-2 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="flex items-center justify-center gap-2 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-95 transition-opacity disabled:opacity-50"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -132,7 +132,7 @@ export default function LoginPage() {
           {/* OAuth Separator */}
           <div className="relative flex items-center justify-center my-4">
             <span className="absolute w-full border-t border-border" />
-            <span className="relative bg-[#0a0f1e] px-3 text-xs text-muted-foreground font-semibold">
+            <span className="relative bg-background px-3 text-xs text-muted-foreground font-semibold">
               Or continue with
             </span>
           </div>
@@ -141,13 +141,13 @@ export default function LoginPage() {
           <div className="grid grid-cols-2 gap-3">
             <button
               onClick={() => login('google.user@gmail.com', 'supersecret', true)}
-              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card/50 py-2.5 text-sm font-semibold hover:bg-card transition-colors"
+              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card py-2.5 text-sm font-semibold hover:bg-secondary transition-colors"
             >
               <Chrome className="h-4 w-4 text-red-500" /> Google
             </button>
             <button
               onClick={() => login('github.user@gmail.com', 'supersecret', true)}
-              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card/50 py-2.5 text-sm font-semibold hover:bg-card transition-colors"
+              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card py-2.5 text-sm font-semibold hover:bg-secondary transition-colors"
             >
               <Github className="h-4 w-4" /> GitHub
             </button>
@@ -164,13 +164,7 @@ export default function LoginPage() {
       </div>
 
       {/* Right panel: graphic backdrop & testimonial */}
-      <div className="relative hidden flex-col justify-between overflow-hidden border-l border-border bg-[linear-gradient(135deg,rgba(99,102,241,0.12),rgba(16,185,129,0.08))] p-16 lg:flex">
-        {/* Background mesh */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_50%,hsl(var(--primary)/0.15),transparent)]"
-        />
-
+      <div className="relative hidden flex-col justify-between overflow-hidden border-l border-border bg-secondary/30 p-16 lg:flex">
         <div className="relative space-y-4">
           <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             Calm execution planning
@@ -181,7 +175,7 @@ export default function LoginPage() {
         </div>
 
         {/* Mock visual screenshot container */}
-        <div className="relative rounded-2xl border border-border/80 bg-card/80 p-5 shadow-sm backdrop-blur">
+        <div className="relative rounded-2xl border border-border bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-3 mb-3">
             <div className="flex gap-1.5">
               <span className="h-3 w-3 rounded-full bg-red-500/40" />

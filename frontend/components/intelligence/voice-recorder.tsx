@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Mic, Square, Play, Pause, RotateCcw, Loader2, Sparkles } from 'lucide-react';
+import { Mic, Square, Play, Pause, RotateCcw, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -125,7 +125,7 @@ export function VoiceRecorder({ onTranscribe, isTranscribing }: VoiceRecorderPro
   };
 
   return (
-    <div className="w-full rounded-2xl border border-border bg-card/40 p-6 backdrop-blur-md">
+    <div className="w-full rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="flex flex-col items-center justify-center text-center py-4">
         <AnimatePresence mode="wait">
           {recording ? (
@@ -142,7 +142,7 @@ export function VoiceRecorder({ onTranscribe, isTranscribing }: VoiceRecorderPro
                 <button
                   type="button"
                   onClick={stopRecording}
-                  className="relative flex h-16 w-16 items-center justify-center rounded-full bg-red-500 text-white shadow-lg shadow-red-500/30"
+                  className="relative flex h-16 w-16 items-center justify-center rounded-full bg-red-500 text-white shadow shadow-red-500/10"
                   aria-label="Stop recording"
                 >
                   <Square className="h-6 w-6 fill-white" />
@@ -176,11 +176,11 @@ export function VoiceRecorder({ onTranscribe, isTranscribing }: VoiceRecorderPro
                 className="hidden"
               />
 
-              <div className="flex w-full items-center justify-between gap-4 rounded-xl bg-muted/50 border border-border px-4 py-3">
+              <div className="flex w-full items-center justify-between gap-4 rounded-xl bg-secondary border border-border px-4 py-3">
                 <button
                   type="button"
                   onClick={togglePlayback}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-sm"
                   aria-label={isPlaying ? 'Pause playback' : 'Play playback'}
                 >
                   {isPlaying ? <Pause className="h-4.5 w-4.5 fill-white" /> : <Play className="h-4.5 w-4.5 fill-white ml-0.5" />}
@@ -216,7 +216,7 @@ export function VoiceRecorder({ onTranscribe, isTranscribing }: VoiceRecorderPro
                     </>
                   ) : (
                     <>
-                      <Sparkles className="h-4 w-4 text-white" />
+                      <Mic className="h-4 w-4 text-white" />
                       Transcribe Note
                     </>
                   )}
@@ -241,7 +241,7 @@ export function VoiceRecorder({ onTranscribe, isTranscribing }: VoiceRecorderPro
               <button
                 type="button"
                 onClick={startRecording}
-                className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/20 hover:scale-105 transition-transform"
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow hover:opacity-95 transition-opacity"
                 aria-label="Start recording"
               >
                 <Mic className="h-7 w-7" />

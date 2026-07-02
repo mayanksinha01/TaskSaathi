@@ -125,11 +125,11 @@ export function DragDropUploader({
             className={cn(
               'group flex flex-col items-center justify-center rounded-2xl border border-dashed p-8 text-center transition-all cursor-pointer min-h-[220px]',
               dragActive
-                ? 'border-primary bg-primary/10 scale-98 shadow-md'
-                : 'border-border/70 bg-card/40 hover:bg-card/60 hover:border-border/100',
+                ? 'border-primary bg-primary/5 scale-[0.99] shadow-sm'
+                : 'border-border bg-card hover:bg-secondary hover:border-muted-foreground/45',
             )}
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-accent/15 text-primary group-hover:scale-110 transition-transform mb-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform mb-4">
               <FileUp className="h-6 w-6" />
             </div>
             <p className="text-sm font-medium">Drag & drop your files here or browse</p>
@@ -142,7 +142,7 @@ export function DragDropUploader({
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
-            className="rounded-2xl border border-border bg-card/50 p-5 backdrop-blur-md relative"
+            className="rounded-2xl border border-border bg-card p-5 shadow-sm relative"
           >
             <button
               type="button"

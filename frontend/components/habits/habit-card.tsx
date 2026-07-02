@@ -48,14 +48,14 @@ export function HabitHeatmap({ logs }: HabitHeatmapProps) {
   }
 
   return (
-    <div className="flex flex-wrap gap-1">
+    <div className="grid grid-flow-col gap-1 w-max" style={{ gridTemplateRows: 'repeat(7, minmax(0, 1fr))' }}>
       {cells.map((cell, i) => (
         <div
           key={i}
           title={cell.date.toLocaleDateString()}
           className={cn(
-            'h-3 w-3 rounded-sm transition-colors',
-            cell.completed ? 'bg-emerald-500' : 'bg-muted/40',
+            'h-2.5 w-2.5 rounded-[2px] transition-colors',
+            cell.completed ? 'bg-emerald-500' : 'bg-muted/60',
           )}
         />
       ))}
@@ -80,21 +80,21 @@ export function HabitCard({ habit, onLog, onDelete, index = 0 }: HabitCardProps)
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.3 }}
-      className="group relative flex flex-col gap-4 rounded-2xl border border-border/60 bg-card/70 p-5 backdrop-blur transition-all hover:shadow-md"
+      transition={{ delay: index * 0.05, duration: 0.15 }}
+      className="group relative flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-150 hover:shadow-md"
     >
       {/* Header */}
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <div
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg"
-            style={{ background: `${habit.color}22`, border: `1.5px solid ${habit.color}44` }}
+            style={{ background: `${habit.color}15`, border: `1px solid ${habit.color}30` }}
           >
             <Zap className="h-5 w-5" style={{ color: habit.color }} />
           </div>
           <div>
-            <p className="font-semibold">{habit.title}</p>
-            <p className="text-xs capitalize text-muted-foreground">{habit.frequency}</p>
+            <p className="font-semibold text-sm leading-tight">{habit.title}</p>
+            <p className="text-xs capitalize text-muted-foreground mt-0.5">{habit.frequency}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -112,31 +112,31 @@ export function HabitCard({ habit, onLog, onDelete, index = 0 }: HabitCardProps)
             disabled={isCompletedToday}
             className={cn(
               'flex h-8 w-8 items-center justify-center rounded-full transition-all',
-            isCompletedToday
-              ? 'bg-emerald-500/20 text-emerald-400 cursor-default'
-              : 'bg-primary/10 text-primary hover:bg-primary/20',
-          )}
-          title={isCompletedToday ? 'Done today!' : 'Mark complete'}
-        >
-          {isCompletedToday ? (
-            <CheckCircle2 className="h-5 w-5" />
-          ) : (
-            <Circle className="h-5 w-5" />
-          )}
-        </button>
+              isCompletedToday
+                ? 'bg-emerald-500/10 text-emerald-500 cursor-default'
+                : 'bg-primary/10 text-primary hover:bg-primary/20',
+            )}
+            title={isCompletedToday ? 'Done today!' : 'Mark complete'}
+          >
+            {isCompletedToday ? (
+              <CheckCircle2 className="h-5 w-5" />
+            ) : (
+              <Circle className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
-    </div>
 
       {/* Streaks */}
       <HabitStreak streak={habit.currentStreak} longest={habit.longestStreak} />
 
       {/* Progress bar */}
       <div>
-        <div className="mb-1 flex justify-between text-xs text-muted-foreground">
+        <div className="mb-1 flex justify-between text-xs text-muted-foreground font-medium">
           <span>Completion</span>
           <span>{habit.completionRate.toFixed(0)}%</span>
         </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted/40">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <motion.div
             className="h-full rounded-full"
             style={{ background: habit.color }}
@@ -151,7 +151,7 @@ export function HabitCard({ habit, onLog, onDelete, index = 0 }: HabitCardProps)
       <HabitHeatmap logs={habit.logs} />
 
       {/* Stats footer */}
-      <div className="flex justify-between border-t border-border/40 pt-3 text-xs text-muted-foreground">
+      <div className="flex justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
         <span>{habit.totalCompletions} completions</span>
         <span>{habit.missedDays} missed</span>
       </div>
@@ -191,13 +191,13 @@ export function HabitsGrid() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-lg font-semibold">Your Habits</h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground mt-0.5">
             {habits.filter((h) => h.isActive).length} active habits
           </p>
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+          className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-95 transition-opacity"
         >
           <Plus className="h-4 w-4" />
           New Habit
@@ -208,26 +208,26 @@ export function HabitsGrid() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-primary/30 bg-card/80 p-6 backdrop-blur"
+          className="rounded-2xl border border-border bg-card p-6 shadow-sm"
         >
           <h3 className="mb-4 text-base font-semibold">Create New Habit</h3>
           <form onSubmit={handleCreate} className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs text-muted-foreground">Habit title *</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">Habit title *</label>
               <input
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="Exercise, Read, Meditate..."
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 text-foreground transition-all"
                 required
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-muted-foreground">Frequency</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">Frequency</label>
               <select
                 value={form.frequency}
                 onChange={(e) => setForm({ ...form, frequency: e.target.value })}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 text-foreground transition-all"
               >
                 <option value="daily">Daily</option>
                 <option value="weekly">Weekly</option>
@@ -235,19 +235,19 @@ export function HabitsGrid() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs text-muted-foreground">Color</label>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">Color</label>
               <input
                 type="color"
                 value={form.color}
                 onChange={(e) => setForm({ ...form, color: e.target.value })}
-                className="h-9 w-full cursor-pointer rounded-xl border border-border bg-background"
+                className="h-10 w-full cursor-pointer rounded-xl border border-border bg-background p-1"
               />
             </div>
             <div className="flex gap-2 sm:col-span-2">
               <button
                 type="submit"
                 disabled={createHabit.isPending}
-                className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
+                className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60 hover:opacity-95"
               >
                 {createHabit.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 Create Habit
@@ -255,7 +255,7 @@ export function HabitsGrid() {
               <button
                 type="button"
                 onClick={() => setShowCreate(false)}
-                className="rounded-xl border border-border px-4 py-2 text-sm hover:bg-muted"
+                className="rounded-xl border border-border px-4 py-2 text-sm hover:bg-secondary text-foreground transition-colors"
               >
                 Cancel
               </button>

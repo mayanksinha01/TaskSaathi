@@ -39,7 +39,7 @@ export function ExtractedTaskCard({ task, rawText, onImportComplete }: Extracted
   };
 
   return (
-    <Card className="bg-card/40 border-border backdrop-blur-md overflow-hidden relative">
+    <Card className="bg-card border-border overflow-hidden relative shadow-sm">
       <CardHeader className="pb-3 border-b border-border/50">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1 min-w-0">

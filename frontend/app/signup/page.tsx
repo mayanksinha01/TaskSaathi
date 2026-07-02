@@ -87,7 +87,7 @@ export default function SignupPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Jane Doe"
-                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -99,7 +99,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jane@company.com"
-                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -111,7 +111,7 @@ export default function SignupPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -123,7 +123,7 @@ export default function SignupPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -142,7 +142,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center justify-center gap-2 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="flex items-center justify-center gap-2 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-95 transition-opacity disabled:opacity-50"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -157,7 +157,7 @@ export default function SignupPage() {
           {/* OAuth Separator */}
           <div className="relative flex items-center justify-center my-4">
             <span className="absolute w-full border-t border-border" />
-            <span className="relative bg-[#0a0f1e] px-3 text-xs text-muted-foreground font-semibold">
+            <span className="relative bg-background px-3 text-xs text-muted-foreground font-semibold">
               Or sign up with
             </span>
           </div>
@@ -166,13 +166,13 @@ export default function SignupPage() {
           <div className="grid grid-cols-2 gap-3">
             <button
               onClick={() => signup('Google User', 'google.user@gmail.com', 'supersecret')}
-              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card/50 py-2.5 text-sm font-semibold hover:bg-card transition-colors"
+              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card py-2.5 text-sm font-semibold hover:bg-secondary transition-colors"
             >
               <Chrome className="h-4 w-4 text-red-500" /> Google
             </button>
             <button
               onClick={() => signup('GitHub User', 'github.user@gmail.com', 'supersecret')}
-              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card/50 py-2.5 text-sm font-semibold hover:bg-card transition-colors"
+              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card py-2.5 text-sm font-semibold hover:bg-secondary transition-colors"
             >
               <Github className="h-4 w-4" /> GitHub
             </button>
@@ -189,12 +189,7 @@ export default function SignupPage() {
       </div>
 
       {/* Right panel: graphic backdrop & onboarding guide */}
-      <div className="relative hidden flex-col justify-between overflow-hidden border-l border-border bg-[linear-gradient(135deg,rgba(99,102,241,0.12),rgba(16,185,129,0.08))] p-16 lg:flex">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_50%,hsl(var(--primary)/0.15),transparent)]"
-        />
-
+      <div className="relative hidden flex-col justify-between overflow-hidden border-l border-border bg-secondary/30 p-16 lg:flex">
         <div className="relative space-y-4">
           <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             Intelligent schedule support
@@ -205,7 +200,7 @@ export default function SignupPage() {
         </div>
 
         {/* Informative Step Guide card */}
-        <div className="relative space-y-4 rounded-2xl border border-border/80 bg-card/80 p-6 shadow-sm backdrop-blur">
+        <div className="relative space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm">
           <h4 className="text-sm font-semibold text-foreground">How it works:</h4>
           <div className="grid gap-3">
             {[

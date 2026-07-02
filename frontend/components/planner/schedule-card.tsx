@@ -34,7 +34,7 @@ export function ScheduleCard({ task, showTime = true, compact, className }: Sche
         ev.dataTransfer.setData('text/plain', task.id);
       }}
       className={cn(
-        'group relative flex cursor-grab items-start gap-2 rounded-lg border border-border/60 bg-card/80 p-2.5 shadow-sm backdrop-blur transition-shadow hover:shadow-md active:cursor-grabbing',
+        'group relative flex cursor-grab items-start gap-2 rounded-lg border border-border bg-card p-2.5 shadow-sm transition-all duration-150 hover:shadow-md active:cursor-grabbing',
         isDone && 'opacity-60',
         className,
       )}

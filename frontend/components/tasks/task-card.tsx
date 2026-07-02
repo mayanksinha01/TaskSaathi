@@ -29,7 +29,7 @@ export function TaskCard({ task, onEdit, onDelete, showHandle, className, ...res
   return (
     <div
       className={cn(
-        'group relative rounded-xl border border-border/60 bg-card/70 p-3.5 shadow-sm backdrop-blur transition-shadow hover:shadow-md',
+        'group relative rounded-xl border border-border bg-card p-3.5 shadow-sm transition-all duration-150 hover:shadow-md',
         className,
       )}
       {...rest}
@@ -73,7 +73,7 @@ export function TaskCard({ task, onEdit, onDelete, showHandle, className, ...res
       {task.tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1 pl-2">
           {task.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="rounded-md bg-muted/70 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+            <span key={tag} className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground font-medium">
               #{tag}
             </span>
           ))}
@@ -84,7 +84,7 @@ export function TaskCard({ task, onEdit, onDelete, showHandle, className, ...res
       {task.progress > 0 && (
         <div className="mt-2.5 pl-2">
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-gradient-to-r from-primary to-accent" style={{ width: `${task.progress}%` }} />
+            <div className="h-full rounded-full bg-primary" style={{ width: `${task.progress}%` }} />
           </div>
         </div>
       )}

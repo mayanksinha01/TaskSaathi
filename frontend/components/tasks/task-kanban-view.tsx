@@ -43,7 +43,7 @@ export function TaskKanbanView({ tasks, isLoading, onEdit, onDelete }: TaskKanba
     return (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {STATUS_ORDER.map((s) => (
-          <div key={s} className="space-y-2 rounded-2xl border border-border/50 bg-card/30 p-3">
+          <div key={s} className="space-y-2 rounded-2xl border border-border bg-secondary/30 p-3">
             <Skeleton className="h-5 w-24" />
             {Array.from({ length: 3 }).map((_, i) => (
               <Skeleton key={i} className="h-24 rounded-xl" />
@@ -69,8 +69,8 @@ export function TaskKanbanView({ tasks, isLoading, onEdit, onDelete }: TaskKanba
             onDragLeave={() => setOverColumn((c) => (c === status ? null : c))}
             onDrop={() => handleDrop(status)}
             className={cn(
-              'flex flex-col gap-2 rounded-2xl border bg-card/30 p-3 transition-colors',
-              overColumn === status ? 'border-primary/50 bg-primary/5' : 'border-border/50',
+              'flex flex-col gap-2 rounded-2xl border bg-secondary/30 p-3 transition-colors duration-150',
+              overColumn === status ? 'border-primary/40 bg-secondary/60' : 'border-border',
             )}
           >
             <div className="flex items-center justify-between px-1">

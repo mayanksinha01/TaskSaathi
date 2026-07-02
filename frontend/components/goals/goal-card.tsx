@@ -90,8 +90,8 @@ export function GoalCard({ goal, onDelete, index = 0 }: GoalCardProps) {
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: 'easeOut', delay: index * 0.05 }}
-      className="group relative flex flex-col gap-4 rounded-2xl border border-border/60 bg-card/70 p-5 backdrop-blur-sm transition-all hover:border-border hover:shadow-lg"
+      transition={{ duration: 0.2, ease: 'easeOut', delay: index * 0.05 }}
+      className="group relative flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-150 hover:shadow-md"
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-3">

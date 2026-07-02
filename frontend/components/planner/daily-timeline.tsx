@@ -37,7 +37,7 @@ export function DailyTimeline({ tasks, selectedDate }: DailyTimelineProps) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border/60 bg-card/40 backdrop-blur">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <div className="max-h-[calc(100vh-18rem)] min-h-[420px] overflow-y-auto">
         {PLANNER_HOURS.map((hour) => {
           const hourTasks = byHour.get(hour) ?? [];

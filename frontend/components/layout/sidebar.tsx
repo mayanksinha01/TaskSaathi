@@ -21,12 +21,12 @@ export function Sidebar() {
       initial={false}
       animate={{ width: collapsed ? 76 : 264 }}
       transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-      className="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border/80 bg-card/70 backdrop-blur-xl md:flex"
+      className="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-card md:flex"
     >
       {/* Brand */}
       <div className={cn('flex h-16 items-center gap-2 px-4', collapsed && 'justify-center px-0')}>
-        <Link href="/home" className="flex items-center gap-2 overflow-hidden rounded-xl px-1 py-1 transition-colors hover:bg-muted/60">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-white shadow-sm shadow-primary/20">
+        <Link href="/home" className="flex items-center gap-2 overflow-hidden rounded-xl px-1 py-1 transition-colors hover:bg-muted/65">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
             <Sparkles className="h-5 w-5" />
           </span>
           {!collapsed && (
@@ -45,7 +45,7 @@ export function Sidebar() {
       {/* Footer: user + collapse toggle */}
       <div className={cn('border-t border-border p-3', collapsed && 'flex flex-col items-center')}>
         <div className={cn('mb-2 flex items-center gap-3 rounded-xl px-2 py-2', collapsed && 'px-0')}>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-xs font-semibold text-white shadow-sm">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white shadow-sm">
             {initials}
           </span>
           {!collapsed && (

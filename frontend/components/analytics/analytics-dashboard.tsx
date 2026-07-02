@@ -42,7 +42,7 @@ interface ProductivityGaugeProps {
 export function ProductivityGauge({ score, label = 'Productivity Score' }: ProductivityGaugeProps) {
   const clamped = Math.max(0, Math.min(100, score));
   const color =
-    clamped >= 75 ? '#10b981' : clamped >= 50 ? '#6366f1' : clamped >= 25 ? '#f59e0b' : '#ef4444';
+    clamped >= 75 ? '#10B981' : clamped >= 50 ? '#4F46E5' : clamped >= 25 ? '#F59E0B' : '#EF4444';
 
   const radius = 52;
   const circumference = Math.PI * radius; // half circle
@@ -95,19 +95,19 @@ interface StatCardProps {
   sub?: string;
 }
 
-function StatCard({ label, value, icon: Icon, color = '#6366f1', sub }: StatCardProps) {
+function StatCard({ label, value, icon: Icon, color = '#4F46E5', sub }: StatCardProps) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-border/50 bg-background/40 p-4">
+    <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-sm">
       <div
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-        style={{ background: `${color}20` }}
+        style={{ background: `${color}15` }}
       >
         <Icon className="h-4.5 w-4.5" style={{ color }} />
       </div>
       <div>
         <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="text-lg font-bold tabular-nums">{value}</p>
-        {sub && <p className="text-xs text-muted-foreground">{sub}</p>}
+        <p className="text-lg font-bold tabular-nums mt-0.5">{value}</p>
+        {sub && <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>}
       </div>
     </div>
   );
@@ -129,11 +129,11 @@ export function TrendChart({ data }: TrendChartProps) {
       <AreaChart data={formatted}>
         <defs>
           <linearGradient id="grad-prod" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+            <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.2} />
+            <stop offset="95%" stopColor="#4F46E5" stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+        <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.03)" />
         <XAxis dataKey="day" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
         <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
         <Tooltip
@@ -144,7 +144,7 @@ export function TrendChart({ data }: TrendChartProps) {
           type="monotone"
           dataKey="productivityScore"
           name="Score"
-          stroke="#6366f1"
+          stroke="#4F46E5"
           fill="url(#grad-prod)"
           strokeWidth={2}
           dot={false}
@@ -188,7 +188,7 @@ export function InsightsPanel({ insights }: InsightsPanelProps) {
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.06 }}
-            className="flex gap-3 rounded-xl border border-border/50 bg-background/40 p-4"
+            className="flex gap-3 rounded-xl border border-border bg-card p-4 shadow-sm"
           >
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Icon className="h-4 w-4" />
@@ -237,10 +237,10 @@ export function ReportViewer({ report }: ReportViewerProps) {
     <div className="space-y-6">
       {/* Header stats */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Productivity" value={`${report.productivityScore.toFixed(0)}%`} icon={TrendingUp} color="#6366f1" />
-        <StatCard label="Tasks Done" value={report.tasksCompleted} icon={Target} color="#10b981" sub={`${report.tasksMissed} missed`} />
-        <StatCard label="Habits" value={report.habitsCompleted} icon={Flame} color="#f59e0b" sub={`${report.habitsMissed} missed`} />
-        <StatCard label="Deep Work" value={`${report.deepWorkHours}h`} icon={Brain} color="#8b5cf6" />
+        <StatCard label="Productivity" value={`${report.productivityScore.toFixed(0)}%`} icon={TrendingUp} color="#4F46E5" />
+        <StatCard label="Tasks Done" value={report.tasksCompleted} icon={Target} color="#10B981" sub={`${report.tasksMissed} missed`} />
+        <StatCard label="Habits" value={report.habitsCompleted} icon={Flame} color="#F59E0B" sub={`${report.habitsMissed} missed`} />
+        <StatCard label="Deep Work" value={`${report.deepWorkHours}h`} icon={Brain} color="#6366F1" />
       </div>
 
       {/* Trend */}
@@ -254,25 +254,25 @@ export function ReportViewer({ report }: ReportViewerProps) {
       {/* Achievements & Improvements */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-emerald-400">
+          <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
             <Trophy className="h-4 w-4" /> Achievements
           </p>
           <ul className="space-y-1.5">
             {report.achievements.map((a, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                <span className="mt-0.5 text-emerald-400">✓</span> {a}
+              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
+                <span className="mt-0.5 text-emerald-500">✓</span> {a}
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-amber-400">
+          <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-amber-600 dark:text-amber-500">
             <AlertCircle className="h-4 w-4" /> Improvements
           </p>
           <ul className="space-y-1.5">
             {report.improvements.map((imp, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                <span className="mt-0.5 text-amber-400">→</span> {imp}
+              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
+                <span className="mt-0.5 text-amber-500">→</span> {imp}
               </li>
             ))}
           </ul>
@@ -285,7 +285,7 @@ export function ReportViewer({ report }: ReportViewerProps) {
           <p className="mb-2 text-sm font-medium">Upcoming Priorities</p>
           <ul className="space-y-1">
             {report.upcomingPriorities.map((p, i) => (
-              <li key={i} className="rounded-lg bg-muted/40 px-3 py-2 text-sm">
+              <li key={i} className="rounded-lg bg-secondary border border-border px-3 py-2 text-sm text-foreground">
                 {i + 1}. {p}
               </li>
             ))}

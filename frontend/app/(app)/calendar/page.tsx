@@ -17,11 +17,11 @@ import type { CalendarEventKind } from '@/types/domain';
 type ViewMode = 'week' | 'month';
 
 const kindChip: Record<CalendarEventKind, string> = {
-  deadline: 'bg-red-500/15 border-red-500/30 text-red-500',
-  meeting: 'bg-purple-500/15 border-purple-500/30 text-purple-500',
-  study: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
-  task: 'bg-accent/15 border-accent/30 text-accent',
-  personal: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
+  deadline: 'bg-red-500/10 border-red-500/20 text-red-600 dark:text-red-400',
+  meeting: 'bg-purple-500/10 border-purple-500/20 text-purple-600 dark:text-purple-400',
+  study: 'bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400',
+  task: 'bg-primary/10 border-primary/20 text-primary',
+  personal: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400',
 };
 
 export default function CalendarPage() {
@@ -50,7 +50,7 @@ export default function CalendarPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           {/* View Toggle Switch */}
-          <div className="flex rounded-xl bg-muted/65 p-1 border border-border/40">
+          <div className="flex rounded-xl bg-muted p-1 border border-border">
             <button
               onClick={() => setView('week')}
               className={cn(
@@ -92,7 +92,7 @@ export default function CalendarPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
           >
             <SectionCard
               title="Weekly Planner"
@@ -113,21 +113,21 @@ export default function CalendarPage() {
                       <div
                         key={day.key}
                         className={cn(
-                          'rounded-2xl border p-3 min-h-[300px] flex flex-col',
+                          'rounded-2xl border p-3 min-h-[300px] flex flex-col transition-all duration-150',
                           day.isToday
-                            ? 'bg-primary/5 border-primary/30 ring-1 ring-primary/20 shadow-sm shadow-primary/5'
-                            : 'bg-background/40 border-border/50',
+                            ? 'bg-primary/5 border-primary/35 shadow-sm'
+                            : 'bg-card border-border',
                         )}
                       >
                         {/* Day Header */}
-                        <div className="text-center pb-3 border-b border-border/30 mb-3">
+                        <div className="text-center pb-3 border-b border-border/40 mb-3">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                             {day.label}
                           </p>
                           <p
                             className={cn(
                               'mx-auto mt-1 flex h-8 w-8 items-center justify-center rounded-full text-base font-semibold',
-                              day.isToday ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/25' : 'text-foreground',
+                              day.isToday ? 'bg-primary text-primary-foreground' : 'text-foreground',
                             )}
                           >
                             {day.dayNum}
@@ -146,14 +146,14 @@ export default function CalendarPage() {
                                 key={e.id}
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.2, delay: di * 0.02 + ei * 0.03 }}
+                                transition={{ duration: 0.15, delay: di * 0.02 + ei * 0.03 }}
                                 className={cn(
-                                  'rounded-xl border p-2.5 text-xs font-semibold leading-normal shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-all hover:scale-[1.01] hover:brightness-[1.02]',
+                                  'rounded-lg border p-2 text-[11px] font-semibold leading-normal transition-all hover:bg-muted/10',
                                   kindChip[e.kind],
                                 )}
                               >
                                 <p className="truncate text-foreground font-bold">{e.title}</p>
-                                <span className="mt-1 block text-[10px] opacity-75 font-medium">
+                                <span className="mt-0.5 block text-[9px] opacity-75 font-medium">
                                   {e.start} - {e.end}
                                 </span>
                               </motion.div>

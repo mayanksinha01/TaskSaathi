@@ -36,7 +36,7 @@ export function PlannerSummary({ scopedTasks, unscheduledCount, scopeLabel }: Pl
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-muted">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
+            className="h-full rounded-full bg-primary"
             animate={{ width: `${pct}%` }}
             transition={{ type: 'spring', stiffness: 120, damping: 20 }}
           />
@@ -47,7 +47,7 @@ export function PlannerSummary({ scopedTasks, unscheduledCount, scopeLabel }: Pl
         {tiles.map((t) => {
           const Icon = t.icon;
           return (
-            <div key={t.label} className="rounded-xl border border-border/60 bg-background/40 p-3">
+            <div key={t.label} className="rounded-xl border border-border bg-card p-3 shadow-sm">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground">{t.label}</span>
                 <Icon className={`h-4 w-4 ${t.tone}`} />

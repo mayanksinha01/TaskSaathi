@@ -29,20 +29,20 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
               onClick={onNavigate}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                'group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150',
                 active
-                  ? 'bg-primary/10 text-primary shadow-sm'
-                  : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground',
+                  ? 'bg-secondary text-foreground'
+                  : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
                 collapsed && 'justify-center px-0',
               )}
             >
               {active && (
-                <span className="absolute left-0 top-1/2 h-5 -translate-y-1/2 rounded-r-full bg-primary" style={{ width: 3 }} />
+                <span className="absolute left-0 top-1/2 h-4 -translate-y-1/2 rounded-r-full bg-primary" style={{ width: 3 }} />
               )}
-              <Icon className={cn('h-5 w-5 shrink-0', active && 'text-primary')} />
+              <Icon className={cn('h-4 w-4 shrink-0 transition-colors', active && 'text-primary')} />
               {!collapsed && <span className="truncate">{item.label}</span>}
               {!collapsed && !item.ready && (
-                <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[9px] text-muted-foreground font-semibold">
                   Soon
                 </span>
               )}

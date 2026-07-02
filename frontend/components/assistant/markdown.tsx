@@ -29,13 +29,13 @@ function CodeBlock({ children }: { children?: React.ReactNode }) {
         type="button"
         onClick={copy}
         aria-label="Copy code"
-        className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/80 text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover/code:opacity-100"
+        className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-md border border-slate-800 bg-slate-900/80 text-slate-400 opacity-0 transition-opacity hover:text-slate-200 group-hover/code:opacity-100"
       >
         {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
       </button>
       <pre
         ref={ref}
-        className="overflow-x-auto rounded-xl border border-border/60 bg-muted/50 p-4 text-xs leading-relaxed"
+        className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 text-slate-100 p-4 text-xs leading-relaxed dark:bg-slate-900/80"
       >
         {children}
       </pre>
